@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NetGuard</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d1320;color:#e8edf7;font:16px system-ui,sans-serif;padding:20px;box-sizing:border-box}
+.c{width:100%;max-width:380px}h1{margin:0 0 4px}p{color:#8f9bb5;margin:0 0 18px}
+input,button{width:100%;box-sizing:border-box;padding:13px;border-radius:10px;font:inherit;margin-bottom:10px;border:1px solid #25304a}
+input{background:#161e2f;color:#e8edf7}button{background:#5b8cff;color:#fff;border:0}
+#m{color:#f59e0b;min-height:20px;font-size:14px}
+</style></head><body><div class="c">
+<h1>📡 NetGuard</h1><p>Masukkan alamat server NetGuard Anda.</p>
+<input id="u" inputmode="url" autocapitalize="off" placeholder="http://192.168.1.10:3000">
+<button id="b">Hubungkan</button><div id="m"></div></div>
+<script>
+var K="ng_server",u=document.getElementById("u"),m=document.getElementById("m");
+function norm(v){v=v.trim().replace(/\/+$/,"");return /^https?:\/\//.test(v)?v:"http://"+v}
+function go(url){m.textContent="Menghubungkan…";var c=new AbortController(),t=setTimeout(function(){c.abort()},5000);
+fetch(url+"/",{mode:"no-cors",signal:c.signal}).then(function(){clearTimeout(t);try{localStorage.setItem(K,url)}catch(e){}location.href=url}).catch(function(){clearTimeout(t);m.textContent="Server tidak terjangkau. Cek alamat, port, dan jaringan HP."})}
+document.getElementById("b").onclick=function(){if(u.value.trim())go(norm(u.value))};
+try{var s=localStorage.getItem(K);if(s){u.value=s;go(s)}}catch(e){}
+</script></body></html>

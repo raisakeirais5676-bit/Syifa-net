@@ -1,0 +1,6 @@
+{
+  "appId": "id.netguard.app",
+  "appName": "NetGuard",
+  "webDir": "www",
+  "server": { "cleartext": true, "allowNavigation": ["*"] }
+}
